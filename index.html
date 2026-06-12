@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makkal Kural | Raise Your Voice. Track Every Resolution.</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0077B6;
+            --mesh-color-4: #03045e;
+            --soft-bg: #f8fafc;
+        }
+
+        body {
+            background-color: var(--soft-bg);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- RESTORED ANIMATED GRADIENT BACKGROUND --- */
+        .hero-wrapper {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(-45deg, #203a79, #278dd1, #2f52aa, #CAF0F8);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        /* Floating Circles Background Elements */
+        .floating-circles div {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            z-index: 1;
+            animation: floatCircle 10s infinite ease-in-out;
+        }
+
+        .circle-1 { width: 300px; height: 300px; top: -100px; right: -100px; animation-delay: 0s; }
+        .circle-2 { width: 150px; height: 150px; bottom: 10%; right: 10%; animation-delay: -2s; }
+        .circle-3 { width: 100px; height: 100px; top: 20%; left: 5%; animation-delay: -5s; }
+
+        @keyframes floatCircle {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, -40px); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            padding: 80px 60px;
+            max-width: 850px;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content h1 {
+            color: white;
+            font-size: clamp(2.5rem, 6vw, 4.8rem);
+            line-height: 1.05;
+            font-weight: 900;
+            margin-bottom: 24px;
+            letter-spacing: -2.5px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero-content h1 span {
+            color: #CAF0F8;
+        }
+
+        .hero-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-modern {
+            padding: 18px 40px;
+            border-radius: 100px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-fill {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-fill:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.2);
+            background: #f8fafc;
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* --- STATS SECTION --- */
+        .stats-overlap {
+            position: relative;
+            z-index: 20;
+            margin-top: -60px;
+            padding-bottom: 60px;
+        }
+
+        .stats-container {
+            background: white;
+            border-radius: 32px;
+            padding: 50px;
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.08);
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            border-right: 1px solid #f1f5f9;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:last-child { border-right: none; }
+        .stat-card:hover { transform: translateY(-5px); }
+
+        .stat-icon-circle {
+            width: 50px; height: 50px;
+            background: rgba(0, 119, 182, 0.05);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px; font-size: 1.2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem; font-weight: 800;
+            color: var(--mesh-color-4); margin-bottom: 5px;
+            display: flex; justify-content: center; align-items: baseline;
+        }
+
+        .stat-label {
+            font-size: 0.9rem; font-weight: 700;
+            color: #64748b; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* --- HOW IT WORKS --- */
+        .process-section { padding: 100px 0; background: white; position: relative; }
+        .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px; position: relative; }
+        .process-grid::after { content: ''; position: absolute; top: 45px; left: 10%; width: 80%; height: 2px; background: dashed #e2e8f0; z-index: 1; }
+        .process-step { text-align: center; position: relative; z-index: 2; }
+        .step-number {
+            width: 90px; height: 90px; background: white; border: 4px solid #90e0ef;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 30px; font-size: 2rem; color: var(--primary); font-weight: 900;
+            transition: 0.3s; box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .process-step:hover .step-number { background: var(--primary); color: white; border-color: var(--primary); transform: scale(1.1); }
+
+        /* --- FEATURE BLOCKS --- */
+        .feature-block { display: flex; align-items: center; gap: 80px; padding: 80px 0; }
+        .feature-block.reverse { flex-direction: row-reverse; }
+        .feature-img-box { flex: 1; position: relative; }
+        .main-img { width: 100%; border-radius: 40px; box-shadow: 0 40px 80px -20px rgba(0,0,0,0.2); }
+        .floating-element {
+            position: absolute; background: white; padding: 20px; border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); animation: float 5s ease-in-out infinite; z-index: 5;
+        }
+        .f-1 { top: -20px; right: -20px; }
+        .f-2 { bottom: 40px; left: -30px; animation-delay: -2.5s; }
+        .feature-text { flex: 1; }
+        .tag { display: inline-block; padding: 6px 18px; background: rgba(0, 119, 182, 0.1); color: var(--primary); border-radius: 50px; font-weight: 800; font-size: 0.8rem; margin-bottom: 20px; }
+
+        /* --- CATEGORIES --- */
+        .categories-section { padding: 100px 0; background: #f1f5f9; }
+        .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 50px; }
+        .cat-card { background: white; padding: 40px; border-radius: 30px; text-align: center; transition: 0.4s; border: 1px solid transparent; }
+        .cat-card:hover { transform: translateY(-15px); border-color: #00b4d8; box-shadow: 0 25px 50px -12px rgba(0, 119, 182, 0.15); }
+        .cat-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 25px; }
+
+        /* --- REVEAL ANIMATIONS --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .stats-container { grid-template-columns: repeat(2, 1fr); }
+            .stat-card { border-right: none; border-bottom: 1px solid #f1f5f9; }
+        }
+        @media (max-width: 992px) {
+            .feature-block, .feature-block.reverse { flex-direction: column; text-align: center; }
+            .process-grid { grid-template-columns: 1fr; gap: 60px; }
+            .process-grid::after { display: none; }
+        }
+
+        /* --- BRAND LOGO STYLING --- */
+        .nav-logo {
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 119, 182, 0.2);
+            transition: all 0.3s ease;
+        }
+        .nav-brand:hover .nav-logo {
+            transform: scale(1.1);
+        }
+        .logo-icon {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body class="animate-fade-in">
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">
+                <i class="fas fa-users logo-icon"></i>
+            </div>
+            <span data-i18n="nav_title" style="font-weight: 900; letter-spacing: -0.5px;">Makkal Kural</span>
+        </a>
+        <div class="nav-actions">
+            <a href="login.html" class="nav-link" style="margin-right: 15px; font-weight: 700; color: #0077B6;" data-i18n="nav_signin">Sign In</a>
+            <a href="register.html" class="btn btn-primary"
+               style="background: white; color: var(--primary); border: none; border-radius: 100px; padding: 10px 25px;" data-i18n="nav_get_started">Get Started</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- HERO SECTION -->
+    <section class="hero-wrapper">
+        <div class="hero-overlay"></div>
+        <div class="floating-circles">
+            <div class="circle-1"></div>
+            <div class="circle-2"></div>
+            <div class="circle-3"></div>
+        </div>
+        <div class="container" style="position: relative; z-index: 10;">
+            <div class="glass-card">
+                <div class="hero-content">
+                    <h1 data-i18n="hero_title">Your Voice <br>Shapes Our <span>Future.</span></h1>
+                    <p data-i18n="hero_desc">Join the digital revolution in governance. Report issues, track resolutions in real-time, and hold authorities accountable for a better tomorrow.</p>
+                    <div class="hero-btns">
+                        <a href="citizen/raise-complaint.html" class="btn-modern btn-fill">
+                            <span data-i18n="btn_submit_grievance">File a Complaint</span>
+                            <i class="fas fa-plus"></i>
+                        </a>
+                        <a href="citizen/track.html" class="btn-modern btn-outline">
+                            <span data-i18n="btn_track_progress">Track Status</span>
+                            <i class="fas fa-location-crosshairs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS OVERLAP SECTION -->
+    <section class="stats-overlap">
+        <div class="container">
+            <div class="stats-container reveal">
+                <div class="stat-card">
+                    <div class="stat-icon-circle"><i class="fas fa-check-double"></i></div>
+                    <div class="stat-number"><span class="counter" data-target="92">0</span>%</div>
+                    <div class="stat-label" data-i18n="resolution_rate">Resolution Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-circle"><i class="fas fa-users"></i></div>
+                    <div class="stat-number"><span class="counter" data-target="1.2">0</span>M+</div>
+                    <div class="stat-label" data-i18n="active_citizens">Active Citizens</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-circle"><i class="fas fa-bolt"></i></div>
+                    <div class="stat-number"><span class="counter" data-target="24">0</span>hr</div>
+                    <div class="stat-label" data-i18n="avg_response">Avg. Response</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-circle"><i class="fas fa-map-location-dot"></i></div>
+                    <div class="stat-number"><span class="counter" data-target="500">0</span>+</div>
+                    <div class="stat-label" data-i18n="wards_covered">Wards Connected</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="process-section">
+        <div class="container">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto;" class="reveal">
+                <span class="tag" data-i18n="simplicity_first">Simplicity First</span>
+                <h2 style="font-size: 3rem; font-weight: 900; color: #0f172a; margin-bottom: 20px;" data-i18n="how_it_works">How Makkal Kural Works</h2>
+                <p style="color: #64748b; font-size: 1.1rem;" data-i18n="how_it_works_desc">Three simple steps to transform your community. No paperwork, no queues, just action.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step reveal">
+                    <div class="step-number">1</div>
+                    <h3 style="margin-bottom: 15px; font-weight: 800;" data-i18n="step_1_title">Register & Report</h3>
+                    <p style="color: #64748b;" data-i18n="step_1_desc">Sign up in seconds. Capture a photo of the issue and submit it with location details.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">2</div>
+                    <h3 style="margin-bottom: 15px; font-weight: 800;" data-i18n="step_2_title">Automatic Routing</h3>
+                    <p style="color: #64748b;" data-i18n="step_2_desc">Our AI routes your complaint directly to the responsible ward official instantly.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">3</div>
+                    <h3 style="margin-bottom: 15px; font-weight: 800;" data-i18n="step_3_title">Track & Confirm</h3>
+                    <p style="color: #64748b;" data-i18n="step_3_desc">Monitor progress on your dashboard. Provide feedback once the work is completed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURE BLOCK 1 -->
+    <section style="padding: 60px 0; background: #fff;">
+        <div class="container">
+            <div class="feature-block reveal">
+                <div class="feature-img-box">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80&w=1000" class="main-img" alt="Governance">
+                    <div class="floating-element f-1">
+                        <div style="color: #059669; font-weight: 800;"><i class="fas fa-check-circle"></i> Verified</div>
+                    </div>
+                </div>
+                <div class="feature-text">
+                    <span class="tag" data-i18n="transparency_first">Absolute Transparency</span>
+                    <h2 style="font-size: 2.8rem; font-weight: 900; margin-bottom: 25px; line-height: 1.2;" data-i18n="bureaucracy_title">No more dark corridors of bureaucracy.</h2>
+                    <p style="color: #64748b; font-size: 1.15rem; line-height: 1.7; margin-bottom: 30px;" data-i18n="transparency_desc">Every complaint is assigned a unique ID and a dedicated official. Watch the status change from 'Submitted' to 'In Progress' to 'Resolved' with photo evidence from the ground.</p>
+                    <div style="display: flex; gap: 20px;">
+                        <div style="flex: 1;">
+                            <h4 style="color: var(--mesh-color-4); margin-bottom: 10px;"><i class="fas fa-link"></i> <span data-i18n="traceable">Traceable</span></h4>
+                            <p style="font-size: 0.9rem; color: #64748b;" data-i18n="traceable_desc">Linked to specific ward budgets and timelines.</p>
+                        </div>
+                        <div style="flex: 1;">
+                            <h4 style="color: var(--mesh-color-4); margin-bottom: 10px;"><i class="fas fa-shield-halved"></i> <span data-i18n="accountability">Accountability</span></h4>
+                            <p style="font-size: 0.9rem; color: #64748b;" data-i18n="accountability_desc">Public performance ratings for every municipal department.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;" class="reveal">
+                <span class="tag" data-i18n="what_we_solve">What We Solve</span>
+                <h2 style="font-size: 3rem; font-weight: 900;" data-i18n="common_grievances">Common Grievances</h2>
+                <p style="color: #64748b;" data-i18n="grievances_desc">Select a category and let our system do the rest.</p>
+            </div>
+            <div class="cat-grid">
+                <div class="cat-card reveal">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3 style="margin-bottom: 15px;" data-i18n="street_lights">Street Lights</h3>
+                    <p style="font-size: 0.9rem; color: #64748b;" data-i18n="street_lights_desc">Faulty wiring, burnt bulbs, or new installations.</p>
+                </div>
+                <div class="cat-card reveal">
+                    <i class="fas fa-trash-can"></i>
+                    <h3 style="margin-bottom: 15px;" data-i18n="sanitation">Sanitation</h3>
+                    <p style="font-size: 0.9rem; color: #64748b;" data-i18n="sanitation_desc">Garbage collection, overflowing bins, or public toilets.</p>
+                </div>
+                <div class="cat-card reveal">
+                    <i class="fas fa-road"></i>
+                    <h3 style="margin-bottom: 15px;" data-i18n="roads_potholes">Roads & Potholes</h3>
+                    <p style="font-size: 0.9rem; color: #64748b;" data-i18n="roads_potholes_desc">Pothole repair, pavement damage, or road blockages.</p>
+                </div>
+                <div class="cat-card reveal">
+                    <i class="fas fa-faucet-drip"></i>
+                    <h3 style="margin-bottom: 15px;" data-i18n="water_supply">Water Supply</h3>
+                    <p style="font-size: 0.9rem; color: #64748b;" data-i18n="water_supply_desc">Leakages, low pressure, or contaminated water.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURE BLOCK 2 -->
+    <section style="padding: 100px 0; background: white;">
+        <div class="container">
+            <div class="feature-block reverse reveal">
+                <div class="feature-img-box">
+                    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=1000" class="main-img" alt="Community">
+                </div>
+                <div class="feature-text">
+                    <span class="tag" data-i18n="civic_engagement">Community Impact</span>
+                    <h2 style="font-size: 2.8rem; font-weight: 900; margin-bottom: 25px; line-height: 1.2;" data-i18n="empowering_community">Empowering every ward and neighborhood.</h2>
+                    <p style="color: #64748b; font-size: 1.15rem; line-height: 1.7; margin-bottom: 30px;" data-i18n="civic_desc">Join a growing network of over 1.2 million citizens who are actively participating in local governance. Your reports don't just fix problems; they provide data that helps cities plan better for the future.</p>
+                    <a href="register.html" class="btn-modern btn-fill" data-i18n="join_movement">Join the Movement</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer style="background: #03045e; color: #caf0f8; padding: 100px 0 40px;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 60px; margin-bottom: 80px;">
+            <div style="grid-column: span 2;">
+                <a href="index.html" class="nav-brand" style="margin-bottom: 30px;">
+                    <div class="nav-logo" style="background: white; color: #03045e;">
+                        <i class="fas fa-users logo-icon"></i>
+                    </div>
+                    <span style="color: white; font-weight: 900; font-size: 1.8rem;" data-i18n="nav_title">Makkal Kural</span>
+                </a>
+                <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.8; max-width: 450px;" data-i18n="footer_desc">Revolutionizing citizen-authority interaction through digital innovation. Our mission is to make every city smart, responsive, and accountable.</p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 30px; font-weight: 800; font-size: 1.2rem;" data-i18n="quick_links">Quick Links</h4>
+                <ul style="list-style: none; padding: 0; display: grid; gap: 15px;">
+                    <li><a href="index.html" style="color: #94a3b8; text-decoration: none;" data-i18n="nav_home">Home</a></li>
+                    <li><a href="citizen/raise-complaint.html" style="color: #94a3b8; text-decoration: none;" data-i18n="btn_submit_grievance">Raise Complaint</a></li>
+                    <li><a href="citizen/track.html" style="color: #94a3b8; text-decoration: none;" data-i18n="btn_track_progress">Track Status</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 40px;">
+            <p style="color: #64748b; font-size: 0.9rem;" data-i18n="copyright">&copy; 2026 Makkal Kural Enterprise. Global Civic Solution.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+    const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                if (entry.target.classList.contains('stats-container')) startCounters();
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function startCounters() {
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseFloat(counter.getAttribute('data-target'));
+            const isFloat = counter.getAttribute('data-target').includes('.');
+            let current = 0;
+            const duration = 2000;
+            const stepTime = 20;
+            const steps = duration / stepTime;
+            const increment = target / steps;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    counter.innerText = target;
+                    clearInterval(timer);
+                } else {
+                    counter.innerText = isFloat ? current.toFixed(1) : Math.floor(current);
+                }
+            }, stepTime);
+        });
+    }
+
+    window.onscroll = function () {
+        const nav = document.getElementById('navbar');
+        if (window.pageYOffset > 50) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+    };
+</script>
+</body>
+</html>

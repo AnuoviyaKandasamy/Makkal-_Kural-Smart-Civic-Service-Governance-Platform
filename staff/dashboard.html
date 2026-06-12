@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Portal | Makkal Kural</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="animate-fade-in">
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="dashboard.html" class="nav-brand" data-i18n="staff_portal">MK Staff</a>
+        <div class="nav-links">
+            <a href="dashboard.html" class="nav-link active" data-i18n="my_tasks">My Tasks</a>
+        </div>
+        <div class="nav-actions">
+            <!-- Language selector injected here -->
+            <span id="staffName" style="font-weight: 600; margin-right: 15px;"></span>
+            <button onclick="logout()" class="btn btn-secondary" data-i18n="logout">Logout</button>
+        </div>
+    </div>
+</nav>
+
+<div class="dashboard-layout">
+    <main class="main-content" style="margin-left: 0; width: 100%;">
+        <div class="stats-grid" style="margin-bottom: 30px;">
+            <div class="card stat-card">
+                <div class="stat-icon"><i class="fas fa-inbox"></i></div>
+                <div>
+                    <div class="stat-label" data-i18n="assigned">Assigned</div>
+                    <div class="stat-value" id="countAssigned">0</div>
+                </div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-icon" style="color: #F59E0B; background: rgba(245, 158, 11, 0.1);"><i class="fas fa-spinner"></i></div>
+                <div>
+                    <div class="stat-label" data-i18n="in_progress">In Progress</div>
+                    <div class="stat-value" id="countProgress">0</div>
+                </div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-icon" style="color: #10B981; background: rgba(16, 185, 129, 0.1);"><i class="fas fa-check"></i></div>
+                <div>
+                    <div class="stat-label" data-i18n="resolved">Resolved</div>
+                    <div class="stat-value" id="countResolved">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 data-i18n="assigned_grievances">Assigned Grievances</h2>
+                <button class="btn btn-secondary" onclick="loadStaffDashboard()"><i class="fas fa-sync"></i> Refresh</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="id">ID</th>
+                            <th data-i18n="citizen">Citizen</th>
+                            <th data-i18n="title">Title</th>
+                            <th data-i18n="exact_location">Exact Location</th>
+                            <th data-i18n="priority">Priority</th>
+                            <th data-i18n="status">Status</th>
+                            <th data-i18n="actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staffQueueBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Status Update Modal -->
+<div id="statusModal" class="modal">
+    <div class="modal-content">
+        <h3 data-i18n="update_status">Update Status</h3>
+        <input type="hidden" id="currentComplaintId">
+        <div class="form-group">
+            <label data-i18n="new_status">New Status</label>
+            <select id="newStatus" class="form-select">
+                <option value="IN_PROGRESS">In Progress</option>
+                <option value="UNDER_REVIEW">Under Review</option>
+                <option value="RESOLVED">Resolved</option>
+                <option value="REJECTED">Rejected</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label data-i18n="remarks">Remarks / Resolution Notes</label>
+            <textarea id="statusRemarks" class="form-input" rows="3" placeholder="Explain the action taken..."></textarea>
+        </div>
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button class="btn btn-primary" onclick="confirmStatusUpdate()" data-i18n="update">Update</button>
+            <button class="btn btn-secondary" onclick="closeModal()" data-i18n="cancel">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/translations.js"></script>
+<script src="../js/i18n.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("staffName").innerText = localStorage.getItem("name");
+        loadStaffDashboard();
+    });
+
+    async function loadStaffDashboard() {
+        const res = await fetch(`${MK_CONFIG.BASE_URL}/staff/dashboard`, {
+            headers: MK_CONFIG.getHeaders()
+        });
+        const data = await res.json();
+
+        document.getElementById("countAssigned").innerText = data.assigned;
+        document.getElementById("countProgress").innerText = data.inProgress;
+        document.getElementById("countResolved").innerText = data.completed;
+
+        renderQueue(data.complaints);
+    }
+
+    function renderQueue(complaints) {
+        const body = document.getElementById("staffQueueBody");
+        body.innerHTML = complaints.map(c => `
+            <tr>
+                <td>#${c.id}</td>
+                <td><div style="font-weight:600;">${c.citizenName}</div></td>
+                <td>${c.title}</td>
+                <td style="max-width: 200px; font-size: 0.85rem; color: var(--text-muted);">${c.location || 'N/A'}</td>
+                <td><span class="status-badge ${getPriorityClass(c.priority)}">${c.priority}</span></td>
+                <td><span class="status-badge status-${c.status.toLowerCase()}">${c.status}</span></td>
+                <td>
+                    <div style="display:flex; gap:8px;">
+                        <button class="action-btn" onclick="openStatusModal(${c.id}, '${c.status}')" title="Update Status">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <a href="complaint-details.html?id=${c.id}" class="action-btn"><i class="fas fa-eye"></i></a>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function getPriorityClass(priority) {
+        if (priority === 'HIGH' || priority === 'URGENT') return 'status-rejected';
+        return 'status-active';
+    }
+
+    function openStatusModal(id, currentStatus) {
+        document.getElementById('currentComplaintId').value = id;
+        document.getElementById('newStatus').value = currentStatus === 'ASSIGNED' ? 'IN_PROGRESS' : currentStatus;
+        document.getElementById('statusModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('statusModal').style.display = 'none';
+    }
+
+    async function confirmStatusUpdate() {
+        const id = document.getElementById('currentComplaintId').value;
+        const status = document.getElementById('newStatus').value;
+        const remarks = document.getElementById('statusRemarks').value;
+
+        const res = await fetch(`${MK_CONFIG.BASE_URL}/staff/update-status`, {
+            method: 'PUT',
+            body: JSON.stringify({ id, status, remarks }),
+            headers: MK_CONFIG.getHeaders()
+        });
+
+        if (res.ok) {
+            closeModal();
+            loadStaffDashboard();
+        }
+    }
+
+    function logout() {
+        localStorage.clear();
+        location.href = '../login.html';
+    }
+</script>
+
+<style>
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { background: white; padding: 30px; border-radius: 12px; width: 450px; box-shadow: var(--shadow-lg); }
+</style>
+</body>
+</html>

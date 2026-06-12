@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Login | Makkal Kural</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .login-visual {
+            background: linear-gradient(135deg, #023E8A 0%, #0077B6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- High-end Visual Background --- */
+        .glass-blob {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(40px);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .blob-1 { width: 500px; height: 500px; top: -100px; left: -100px; animation: float 15s infinite; }
+        .blob-2 { width: 300px; height: 300px; bottom: -50px; right: -50px; animation: float 10s infinite reverse; }
+
+        .visual-content {
+            position: relative;
+            z-index: 5;
+        }
+
+        /* --- Interactive Form Elements --- */
+        .form-control {
+            background: #f8fafc;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #0077B6;
+            box-shadow: 0 10px 25px rgba(0, 119, 182, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-login {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 119, 182, 0.3);
+        }
+
+        .btn-login::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-login:hover::after {
+            left: 100%;
+        }
+
+        .login-card {
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .form-group {
+            animation: fadeIn 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.2s; }
+        .form-group:nth-child(2) { animation-delay: 0.3s; }
+        .form-options { animation: fadeIn 0.8s ease 0.4s forwards; opacity: 0; }
+
+        /* Language Selector in Login */
+        .login-nav {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header { margin-bottom: 20px; }
+        .modal-header h3 { margin: 0; color: #0077B6; }
+        .close-modal { float: right; cursor: pointer; font-size: 20px; color: #64748b; }
+    </style>
+</head>
+<body class="animate-fade-in">
+
+<div class="login-nav nav-actions">
+    <!-- Language selector will be injected here by i18n.js -->
+</div>
+
+<div class="login-page">
+    <!-- Left Section: Visual Experience -->
+    <div class="login-visual">
+        <div class="glass-blob blob-1"></div>
+        <div class="glass-blob blob-2"></div>
+
+        <div class="visual-content animate-slide-up">
+            <div class="visual-badge">
+                <i class="fas fa-shield-alt" style="margin-right: 8px;"></i> 256-bit Encrypted Portal
+            </div>
+            <h1 class="visual-title" data-i18n="hero_title">Transforming<br>Citizen Trust.</h1>
+            <p class="visual-desc" data-i18n="transparency_desc">
+                Makkal Kural is a transparent and intelligent grievance management platform connecting citizens with public services through real-time resolution tracking.
+            </p>
+
+            <div class="visual-stats">
+                <div class="stat-item">
+                    <h3 class="animate-pulse">250k+</h3>
+                    <p data-i18n="resolution_rate">Issues Resolved</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="animate-pulse">98.2%</h3>
+                    <p>SLA Compliance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Section: Login Form -->
+    <div class="login-form-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo" onclick="location.href='index.html'" style="cursor:pointer">MK</div>
+                <h2 data-i18n="welcome_back">Welcome Back</h2>
+                <p data-i18n="login_desc">Enter your credentials to access your account</p>
+            </div>
+
+            <!-- Error Message Container -->
+            <div id="errorMessage" style="display: none; padding: 12px; background: #fee2e2; color: #dc2626; border-radius: 8px; margin-bottom: 24px; font-size: 0.9rem; font-weight: 500; border: 1px solid #fecaca;"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="email" data-i18n="email_label">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="name@company.com" required>
+                </div>
+
+                <div class="form-group" style="position: relative;">
+                    <label class="form-label" for="password" data-i18n="password_label">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                    <i class="far fa-eye-slash password-toggle" id="togglePassword"></i>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> <span data-i18n="remember_me">Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password" id="forgotBtn" data-i18n="forgot_password">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-login">
+                    <span data-i18n="sign_in_btn">Sign In</span> <i class="fas fa-sign-in-alt" style="margin-left: 10px;"></i>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p><span data-i18n="new_platform">New to the platform?</span> <a href="register.html" style="font-weight: 800;" data-i18n="create_account">Create an account</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div id="forgotModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span class="close-modal">&times;</span>
+            <h3>Reset Password</h3>
+        </div>
+        <div id="modalMsg" style="display:none; padding:12px; margin-bottom:15px; border-radius:8px; font-size:14px; font-weight: 500; text-align: center;"></div>
+
+        <!-- Step 1: Get Questions -->
+        <div id="forgotStep1">
+            <p style="color: #64748b; margin-bottom: 20px;">Enter your email to fetch security questions.</p>
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 700; color: #334155;">Email Address</label>
+                <input type="email" id="forgotEmail" class="form-control" placeholder="name@company.com">
+            </div>
+            <button id="getQuestionsBtn" class="btn btn-primary" style="width:100%; height: 56px; margin-top:25px; border-radius: 12px;">Fetch Questions</button>
+        </div>
+
+        <!-- Step 2: Answer Questions -->
+        <div id="forgotStep2" style="display:none;">
+            <p style="color: #64748b; margin-bottom: 20px;">Please answer correctly to verify your identity.</p>
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 700; color: #334155; display: block; margin-bottom: 8px;">1. What was your favorite childhood cartoon?</label>
+                <input type="text" id="ans1" class="form-control" placeholder="Your answer">
+            </div>
+            <div class="form-group" style="margin-top:20px;">
+                <label class="form-label" style="font-weight: 700; color: #334155; display: block; margin-bottom: 8px;">2. What is your favorite food?</label>
+                <input type="text" id="ans2" class="form-control" placeholder="Your answer">
+            </div>
+            <div class="form-group" style="margin-top:20px;">
+                <label class="form-label" style="font-weight: 700; color: #334155; display: block; margin-bottom: 8px;">3. What is your funniest nickname?</label>
+                <input type="text" id="ans3" class="form-control" placeholder="Your answer">
+            </div>
+            <button id="verifyAnswersBtn" class="btn btn-primary" style="width:100%; height: 56px; margin-top:30px; border-radius: 12px;">Verify Identity</button>
+        </div>
+
+        <!-- Step 3: New Password -->
+        <div id="forgotStep3" style="display:none;">
+            <p style="color: #64748b; margin-bottom: 20px;">Verification complete. Set your new password.</p>
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 700; color: #334155;">New Password</label>
+                <input type="password" id="newPassword" class="form-control" placeholder="••••••••">
+            </div>
+            <div class="form-group" style="margin-top:20px;">
+                <label class="form-label" style="font-weight: 700; color: #334155;">Confirm New Password</label>
+                <input type="password" id="confirmNewPassword" class="form-control" placeholder="••••••••">
+            </div>
+            <button id="resetPassBtn" class="btn btn-primary" style="width:100%; height: 56px; margin-top:30px; border-radius: 12px;">Update Password</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/login.js"></script>
+<script>
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#password');
+
+    if (togglePassword && password) {
+        togglePassword.addEventListener('click', function (e) {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    }
+
+    // Forgot Password Logic
+    const modal = document.getElementById("forgotModal");
+    const forgotBtn = document.getElementById("forgotBtn");
+    const closeBtn = document.querySelector(".close-modal");
+    const step1 = document.getElementById("forgotStep1");
+    const step2 = document.getElementById("forgotStep2");
+    const step3 = document.getElementById("forgotStep3");
+    const modalMsg = document.getElementById("modalMsg");
+
+    forgotBtn.onclick = (e) => { e.preventDefault(); modal.style.display = "block"; }
+    closeBtn.onclick = () => { modal.style.display = "none"; resetModal(); }
+    window.onclick = (e) => { if (e.target == modal) { modal.style.display = "none"; resetModal(); } }
+
+    function resetModal() {
+        step1.style.display = "block";
+        step2.style.display = "none";
+        step3.style.display = "none";
+        modalMsg.style.display = "none";
+        document.getElementById("forgotEmail").value = "";
+        document.getElementById("ans1").value = "";
+        document.getElementById("ans2").value = "";
+        document.getElementById("ans3").value = "";
+        document.getElementById("newPassword").value = "";
+        document.getElementById("confirmNewPassword").value = "";
+    }
+
+    document.getElementById("getQuestionsBtn").onclick = async () => {
+        const email = document.getElementById("forgotEmail").value.trim();
+        if(!email) {
+            showModalError("Please enter your email");
+            return;
+        }
+
+        try {
+            const res = await fetch(`forgot-password`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "get-questions", email })
+            });
+            const data = await res.json();
+
+            if(res.ok) {
+                step1.style.display = "none";
+                step2.style.display = "block";
+                modalMsg.style.display = "none";
+            } else {
+                showModalError(data.message);
+            }
+        } catch(e) { console.error(e); showModalError("Server connectivity issue"); }
+    };
+
+    document.getElementById("verifyAnswersBtn").onclick = async () => {
+        const email = document.getElementById("forgotEmail").value.trim();
+        const a1 = document.getElementById("ans1").value.trim();
+        const a2 = document.getElementById("ans2").value.trim();
+        const a3 = document.getElementById("ans3").value.trim();
+
+        if(!a1 || !a2 || !a3) {
+            showModalError("Please answer all 3 questions");
+            return;
+        }
+
+        try {
+            const res = await fetch(`forgot-password`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "verify-answers", email, a1, a2, a3 })
+            });
+            const data = await res.json();
+
+            if(res.ok) {
+                step2.style.display = "none";
+                step3.style.display = "block";
+                modalMsg.style.display = "none";
+            } else {
+                showModalError(data.message || "Verification failed");
+            }
+        } catch(e) { console.error(e); showModalError("Server connectivity issue"); }
+    };
+
+    document.getElementById("resetPassBtn").onclick = async () => {
+        const email = document.getElementById("forgotEmail").value.trim();
+        const a1 = document.getElementById("ans1").value.trim();
+        const a2 = document.getElementById("ans2").value.trim();
+        const a3 = document.getElementById("ans3").value.trim();
+        const password = document.getElementById("newPassword").value;
+        const confirmPassword = document.getElementById("confirmNewPassword").value;
+
+        if (password.length < 8) {
+            showModalError("Password must be at least 8 characters");
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            showModalError("Passwords do not match");
+            return;
+        }
+
+        try {
+            const res = await fetch(`forgot-password`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "reset-password", email, a1, a2, a3, password })
+            });
+            const data = await res.json();
+
+            if(res.ok) {
+                modalMsg.innerText = "Password successfully updated!";
+                modalMsg.style.display = "block";
+                modalMsg.style.background = "#dcfce7";
+                modalMsg.style.color = "#166534";
+                setTimeout(() => { modal.style.display = "none"; resetModal(); }, 2500);
+            } else {
+                showModalError(data.message);
+            }
+        } catch(e) { console.error(e); showModalError("Server connectivity issue"); }
+    };
+
+    function showModalError(msg) {
+        modalMsg.innerText = msg;
+        modalMsg.style.display = "block";
+        modalMsg.style.background = "#fee2e2";
+        modalMsg.style.color = "#991b1b";
+    }
+</script>
+</body>
+</html>

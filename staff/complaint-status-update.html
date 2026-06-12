@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Update Console | Makkal Kural Staff</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .update-layout {
+            display: flex;
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+
+        .update-sidebar {
+            width: 420px;
+            background: linear-gradient(145deg, #023E8A 0%, #0077B6 100%);
+            padding: 80px 60px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .update-sidebar h1 {
+            color: white;
+            font-size: 3.5rem;
+            line-height: 1;
+            font-weight: 900;
+            margin-bottom: 24px;
+            letter-spacing: -0.04em;
+        }
+
+        .update-main {
+            flex: 1;
+            padding: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            padding: 60px;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-control {
+            height: 60px;
+            background: #f8fafc;
+            border: 2px solid #f1f5f9;
+            border-radius: 16px;
+            padding: 0 24px;
+            font-size: 1.05rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .form-control:focus {
+            border-color: #0077B6;
+            background: white;
+            box-shadow: 0 15px 35px rgba(0, 119, 182, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 12px;
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 1100px) {
+            .update-sidebar { width: 320px; padding: 60px 40px; }
+            .update-sidebar h1 { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 900px) {
+            .update-sidebar { display: none; }
+            .update-main { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body class="animate-fade-in">
+
+<div class="update-layout">
+    <aside class="update-sidebar">
+        <div class="sidebar-content">
+            <div class="nav-logo" style="background: white; color: #0077B6; width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.5rem; margin-bottom: 48px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">MK</div>
+            <h1 data-i18n="status_override">Status<br>Override.</h1>
+            <p style="color: rgba(255,255,255,0.8); font-size: 1.2rem; line-height: 1.6; margin-top: 24px;">Quickly update grievance states or reassign cases directly from the field investigation console.</p>
+
+            <div style="margin-top: 60px; background: rgba(255,255,255,0.1); padding: 32px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                    <i class="fas fa-info-circle" style="font-size: 1.2rem;"></i>
+                    <b style="font-size: 1.1rem;">Operational Policy</b>
+                </div>
+                <p style="font-size: 0.9rem; line-height: 1.6; opacity: 0.9;">All status changes are logged and synchronized with the citizen portal in real-time. Please provide technical remarks for auditing.</p>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <button onclick="location.href='dashboard.html'" class="btn" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); width: 100%; height: 56px; border-radius: 16px; font-weight: 700;">
+                <i class="fas fa-chevron-left" style="margin-right: 12px;"></i> <span data-i18n="back">Back to Queue</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="update-main">
+        <div class="form-card animate-slide-up">
+            <div style="margin-bottom: 48px;">
+                <h2 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 8px; letter-spacing: -0.02em;" data-i18n="update_status">Grievance Update</h2>
+                <p style="color: #64748b; font-size: 1.1rem;">Manually modify the lifecycle state of an active grievance.</p>
+            </div>
+
+            <div id="result" style="display: none; padding: 20px; border-radius: 16px; margin-bottom: 32px; font-weight: 600;"></div>
+
+            <form id="updateForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="ref_id">Reference ID</label>
+                        <input type="number" id="complaintId" class="form-control" placeholder="e.g. 1024" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="new_status">New Status</label>
+                        <select id="status" class="form-control" style="appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23475569%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209l6%206%206-6%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 16px center; background-size: 18px;">
+                            <option value="ASSIGNED">ASSIGNED</option>
+                            <option value="IN_PROGRESS">IN_PROGRESS</option>
+                            <option value="RESOLVED">RESOLVED</option>
+                            <option value="ESCALATED">ESCALATED</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 24px;">
+                    <label class="form-label" data-i18n="remarks">Resolution Remarks</label>
+                    <textarea id="remarks" class="form-control" style="height: 140px; padding: 20px;" placeholder="Describe technical actions or reasons for escalation..."></textarea>
+                </div>
+
+                <button type="button" onclick="updateStatus()" class="btn btn-primary" style="width: 100%; height: 64px; margin-top: 48px; font-size: 1.1rem; border-radius: 16px;">
+                    <span data-i18n="update">Apply Status Override</span> <i class="fas fa-sync-alt" style="margin-left: 12px;"></i>
+                </button>
+            </form>
+        </div>
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/translations.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/update-status.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolution History | Makkal Kural Staff</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="animate-fade-in">
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="dashboard.html" class="nav-brand" data-i18n="staff_portal">MK Staff</a>
+        <div class="nav-links">
+            <a href="dashboard.html" class="nav-link" data-i18n="my_tasks">Active Queue</a>
+            <a href="history.html" class="nav-link active" data-i18n="res_timeline">History</a>
+        </div>
+        <div class="nav-actions">
+            <!-- Language selector injected by i18n.js -->
+            <span id="staffName" style="font-weight: 600; margin-right: 15px;"></span>
+            <button onclick="logout()" class="btn btn-secondary" data-i18n="logout">End Shift</button>
+        </div>
+    </div>
+</nav>
+
+<div class="dashboard-layout">
+    <main class="main-content" style="margin-left: 0; width: 100%;">
+        <div class="card animate-slide-up">
+            <div class="card-header">
+                <div>
+                    <h2 data-i18n="res_timeline">Resolution History</h2>
+                    <p style="color: var(--text-muted);">Overview of your completed and closed grievances</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="ref_id">Ref ID</th>
+                            <th data-i18n="citizen">Citizen</th>
+                            <th data-i18n="category">Category</th>
+                            <th data-i18n="date">Completed Date</th>
+                            <th data-i18n="status">Final Status</th>
+                            <th data-i18n="actions">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr><td colspan="6" style="text-align: center; padding: 40px;">Fetching your history...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/translations.js"></script>
+<script src="../js/i18n.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("staffName").innerText = localStorage.getItem("name");
+        loadHistory();
+    });
+
+    async function loadHistory() {
+        try {
+            const res = await fetch(`${MK_CONFIG.BASE_URL}/staff/dashboard`, {
+                headers: MK_CONFIG.getHeaders()
+            });
+            const data = await res.json();
+
+            // Filter only Resolved and Rejected for history
+            const history = data.complaints.filter(c => c.status === 'RESOLVED' || c.status === 'REJECTED');
+
+            const body = document.getElementById("historyTableBody");
+            if(history.length === 0) {
+                body.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px;">No completed tasks found in your history.</td></tr>';
+                return;
+            }
+
+            body.innerHTML = history.map(c => `
+                <tr>
+                    <td>#${c.id}</td>
+                    <td>${c.citizenName}</td>
+                    <td>${c.category}</td>
+                    <td>${c.completedDate ? new Date(c.completedDate).toLocaleDateString() : 'N/A'}</td>
+                    <td><span class="status-badge status-${c.status.toLowerCase()}">${c.status}</span></td>
+                    <td>
+                        <a href="complaint-details.html?id=${c.id}" class="action-btn"><i class="fas fa-eye"></i> View Details</a>
+                    </td>
+                </tr>
+            `).join('');
+        } catch(e) {
+            console.error(e);
+        }
+    }
+
+    function logout() {
+        localStorage.clear();
+        location.href = '../login.html';
+    }
+</script>
+</body>
+</html>

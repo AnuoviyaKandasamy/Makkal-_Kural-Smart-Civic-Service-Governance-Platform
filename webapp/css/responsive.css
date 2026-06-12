@@ -1,0 +1,49 @@
+/* Mobile-first Media Queries */
+
+/* Tablet & Smaller Desktops */
+@media (max-width: 1024px) {
+    h1 { font-size: 2.5rem; }
+    .container { padding: 0 20px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .navbar { height: 64px; }
+    .nav-links { display: none; }
+    .sidebar { display: none; }
+    .main-content { padding: 24px 20px; }
+
+    .stats-grid { grid-template-columns: 1fr; }
+    .content-grid { grid-template-columns: 1fr; }
+
+    .login-visual { display: none; }
+    .login-form-container { width: 100%; }
+}
+
+/* Large Phones */
+@media (max-width: 480px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+
+    .btn { width: 100%; }
+    .nav-actions .btn { width: auto; }
+}
+
+/* Fixes for modern features */
+@supports (backdrop-filter: blur(12px)) {
+    .navbar {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,122 @@
+@import url('variables.css');
+
+/* =========================
+   DETAILS GRID
+========================= */
+
+.details-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr;
+
+    gap: 25px;
+}
+
+/* =========================
+   DETAILS CARD
+========================= */
+
+.details-card {
+
+    background: var(--white);
+
+    border-radius: var(--radius-lg);
+
+    padding: 30px;
+
+    box-shadow: var(--shadow-sm);
+}
+
+/* =========================
+   SECTION
+========================= */
+
+.detail-section {
+
+    margin-bottom: 30px;
+}
+
+.detail-section h3 {
+
+    color: var(--primary-blue);
+
+    margin-bottom: 18px;
+
+    font-size: 20px;
+}
+
+/* =========================
+   ROW
+========================= */
+
+.detail-row {
+
+    display: flex;
+
+    margin-bottom: 15px;
+}
+
+.detail-label {
+
+    width: 160px;
+
+    font-weight: 600;
+
+    color: var(--text-dark);
+}
+
+.detail-value {
+
+    color: var(--text-light);
+
+    flex: 1;
+}
+
+/* =========================
+   IMAGE
+========================= */
+
+.complaint-image {
+
+    width: 100%;
+
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    margin-top: 20px;
+}
+
+.complaint-image img {
+
+    width: 100%;
+
+    object-fit: cover;
+}
+
+/* =========================
+   STATUS FORM
+========================= */
+
+.status-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 900px) {
+
+    .details-grid {
+
+        grid-template-columns: 1fr;
+    }
+}
